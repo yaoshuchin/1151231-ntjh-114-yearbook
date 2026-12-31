@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>南投縣立南投國中 114 學年度電子畢業紀念冊</title>
+  <meta name="description" content="南投縣立南投國民中學 114 學年度第 56 屆暨補校第 51 屆電子畢業紀念專輯" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Password Gate -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="auth-backdrop"></div>
+    <div class="auth-card">
+      <div class="auth-emblem" aria-hidden="true">
+        <span class="emblem-ring">投中</span>
+      </div>
+      <p class="auth-kicker">NANTOU JUNIOR HIGH SCHOOL · 2026</p>
+      <h1 id="auth-title" class="auth-title">114 學年度電子畢業紀念冊</h1>
+      <p class="auth-subtitle">第 56 屆暨補校第 51 屆畢業紀念專輯</p>
+
+      <form id="auth-form" class="auth-form" autocomplete="off">
+        <label for="auth-input" class="sr-only">存取密碼</label>
+        <div class="auth-input-wrap">
+          <input
+            id="auth-input"
+            type="password"
+            inputmode="text"
+            placeholder="請輸入存取密碼"
+            required
+            autofocus
+          />
+          <button type="button" id="toggle-pw" class="pw-toggle" aria-label="顯示或隱藏密碼" title="顯示或隱藏密碼">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <p id="auth-error" class="auth-error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn-primary auth-submit">開啟畢業紀念冊</button>
+      </form>
+
+      <p class="auth-help">請向管理員或承辦人員洽詢密碼</p>
+    </div>
+  </div>
+
+  <!-- Main Yearbook Application (rendered only after authentication) -->
+  <div id="app" class="app hidden">
+    <!-- Top Sticky Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="回到頂部">
+          <span class="brand-badge">投中</span>
+          <div class="brand-text">
+            <strong>114 學年度電子畢冊</strong>
+            <small>第 56 屆暨補校第 51 屆</small>
+          </div>
+        </a>
+
+        <nav class="main-nav" aria-label="章節導覽">
+          <a href="#sec-intro" class="nav-link" data-section="sec-intro">卷首・校史</a>
+          <a href="#sec-activities" class="nav-link" data-section="sec-activities">校園活動</a>
+          <a href="#sec-staff" class="nav-link" data-section="sec-staff">師長風采</a>
+          <a href="#sec-evening" class="nav-link" data-section="sec-evening">進修部專頁</a>
+          <a href="#sec-back" class="nav-link" data-section="sec-back">封底結語</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" type="search" placeholder="搜尋師長、班級或活動..." aria-label="搜尋照片或師長" />
+            <button id="search-clear" class="search-clear hidden" type="button" aria-label="清除搜尋">&times;</button>
+          </div>
+          <span class="status-pill" title="存取狀態">已驗證</span>
+          <button id="lock-btn" class="btn-ghost" type="button" title="重新鎖定">鎖定</button>
+          <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="開啟選單" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobile-nav" class="mobile-nav hidden">
+        <a href="#sec-intro" class="mobile-nav-link">卷首・校史與祝福</a>
+        <a href="#sec-activities" class="mobile-nav-link">校園活動剪影</a>
+        <a href="#sec-staff" class="mobile-nav-link">師長風采</a>
+        <a href="#sec-evening" class="mobile-nav-link">進修部專頁（補校第 51 屆）</a>
+        <a href="#sec-back" class="mobile-nav-link">封底結語</a>
+      </div>
+    </header>
+
+    <!-- Search Results Banner (shown when searching) -->
+    <section id="search-results-section" class="search-results-section hidden">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">SEARCH RESULTS</p>
+            <h2 id="search-results-title" class="section-title">搜尋結果</h2>
+          </div>
+          <button id="close-search-btn" class="btn-outline" type="button">返回完整畢冊</button>
+        </div>
+        <div id="search-results-grid" class="photo-grid"></div>
+        <p id="search-empty" class="empty-state hidden">找不到符合條件的照片，請嘗試其他關鍵字（如班級 301、師長姓名或活動名稱）。</p>
+      </div>
+    </section>
+
+    <!-- Full Yearbook Content -->
+    <main id="yearbook-main">
+      <!-- Hero / Cover Showcase -->
+      <section id="top" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill">南投縣立南投國民中學 · 114 學年度</span>
+            <h1 class="hero-title">
+              第 56 屆暨補校第 51 屆<br />
+              <span class="accent-text">電子畢業紀念專輯</span>
+            </h1>
+            <p class="hero-lead">
+              珍藏在投中校園裡一起走過的春夏秋冬——從校外教學、隔宿露營、畢業旅行到課堂與球場上的每一次歡笑。點擊任何照片皆可放大細細回味。
+            </p>
+            <div class="hero-stats" id="hero-stats"></div>
+            <div class="hero-cta">
+              <a href="#sec-intro" class="btn-primary">開始翻閱畢冊</a>
+              <a href="#sec-activities" class="btn-outline">瀏覽活動照片</a>
+              <a href="#sec-evening" class="btn-outline">進修部專頁</a>
+            </div>
+          </div>
+
+          <div class="hero-book">
+            <div class="book-stage" id="cover-stage" role="button" tabindex="0" aria-label="點擊放大檢視封面">
+              <img id="cover-img" src="" alt="114 學年度畢業紀念冊封面" />
+              <div class="book-zoom-hint">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                點擊放大檢視
+              </div>
+            </div>
+            <div class="cover-switcher" role="tablist" aria-label="切換封面檢視">
+              <button type="button" class="cover-tab active" data-cover="front">封面</button>
+              <button type="button" class="cover-tab" data-cover="back">封底</button>
+              <button type="button" class="cover-tab" data-cover="spread">完整展開圖</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Intro, History, Blessings, All-Staff -->
+      <section id="sec-intro" class="chapter-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">CHAPTER 01 · P.2–7</p>
+              <h2 class="section-title">卷首致詞・校史沿革</h2>
+            </div>
+            <p class="section-desc">勤樸立校六十三載，師長與家長會的殷切祝福</p>
+          </div>
+
+          <!-- School History Card -->
+          <article class="history-card">
+            <div class="history-header">
+              <div>
+                <span class="page-badge">P.2–3</span>
+                <h3>南投國中校史</h3>
+              </div>
+              <div class="motto-chip">五育均衡育勤樸・多元發展塑全人</div>
+            </div>
+            <div id="history-content" class="history-body"></div>
+          </article>
+
+          <!-- Principal & PTA Blessings -->
+          <div class="subsection-title">
+            <span class="page-badge">P.4–5</span>
+            <h3>師長與會長祝福語</h3>
+          </div>
+          <div id="blessings-grid" class="blessings-grid"></div>
+
+          <!-- All-Staff Group Photos -->
+          <div class="subsection-title">
+            <span class="page-badge">P.6–7</span>
+            <h3>全校教職員大合照</h3>
+            <span class="sub-hint">點擊合照可開啟高畫質放大檢視</span>
+          </div>
+          <div id="allstaff-grid" class="featured-wide-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: Campus & Activities -->
+      <section id="sec-activities" class="chapter-section alt-bg">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">CHAPTER 02 · P.8–21</p>
+              <h2 class="section-title">校園風光與活動剪影</h2>
+            </div>
+            <p class="section-desc">每一幀光影，都是青春最耀眼的註腳</p>
+          </div>
+
+          <div id="activity-pills" class="filter-pills" role="tablist" aria-label="活動分類"></div>
+          <div id="activities-container"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Faculty & Staff -->
+      <section id="sec-staff" class="chapter-section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">CHAPTER 03 · P.22–31</p>
+              <h2 class="section-title">師長風采</h2>
+            </div>
+            <p class="section-desc">感謝每一位用心陪伴、引領成長的投中師長</p>
+          </div>
+
+          <div id="staff-pills" class="filter-pills" role="tablist" aria-label="處室與年級分類"></div>
+          <div id="staff-container"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: Evening School (進修部) -->
+      <section id="sec-evening" class="chapter-section alt-bg">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">CHAPTER 04 · 補校第 51 屆</p>
+              <h2 class="section-title">進修部畢業紀念專頁</h2>
+            </div>
+            <p class="section-desc">活到老學到老的熱情，記錄每一趟充實的學習與出遊旅程</p>
+          </div>
+
+          <div id="evening-pills" class="filter-pills" role="tablist" aria-label="進修部活動分類"></div>
+          <div id="evening-container"></div>
+        </div>
+      </section>
+
+      <!-- Section 5: Back Cover & Closing -->
+      <section id="sec-back" class="chapter-section closing-section">
+        <div class="container closing-grid">
+          <div class="closing-art" id="back-cover-trigger" role="button" tabindex="0" aria-label="點擊放大封底">
+            <img id="back-cover-img" src="" alt="114 學年度畢業紀念冊封底" loading="lazy" />
+          </div>
+          <div class="closing-copy">
+            <p class="section-eyebrow">EPILOGUE · 2026</p>
+            <h2 class="section-title">鵬程萬里・珍重再見</h2>
+            <p class="closing-text">
+              願南投國中的「勤樸」精神與這三年的歡笑淚水，化作迎向未來的勇氣。無論未來走到哪裡，投中永遠是你們最溫暖的家。
+            </p>
+            <p class="closing-meta">
+              南投縣立南投國民中學 114 學年度第 56 屆暨補校第 51 屆畢業紀念專輯
+            </p>
+            <a href="#top" class="btn-primary">回到封面頂部</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 南投縣立南投國民中學 · 114 學年度電子畢業紀念冊</p>
+        <p class="footer-note">點擊任意照片即可放大檢視，支援鍵盤方向鍵切換與縮放瀏覽</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="照片放大檢視">
+    <div class="lb-topbar">
+      <div class="lb-meta">
+        <span id="lb-chapter" class="lb-chapter"></span>
+        <span id="lb-counter" class="lb-counter"></span>
+      </div>
+      <div class="lb-controls">
+        <button type="button" id="lb-zoom-out" class="lb-btn" title="縮小 (-)" aria-label="縮小">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+        <button type="button" id="lb-zoom-reset" class="lb-btn lb-zoom-label" title="重設縮放 (0)">100%</button>
+        <button type="button" id="lb-zoom-in" class="lb-btn" title="放大 (+)" aria-label="放大">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+        <button type="button" id="lb-slideshow" class="lb-btn" title="投影片自動播放" aria-label="投影片播放">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </button>
+        <a id="lb-download" class="lb-btn" download title="下載照片" aria-label="下載照片">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </a>
+        <button type="button" id="lb-close" class="lb-btn lb-close" title="關閉 (Esc)" aria-label="關閉">&times;</button>
+      </div>
+    </div>
+
+    <div id="lb-stage" class="lb-stage">
+      <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="上一張" title="上一張 (←)">&#10094;</button>
+      <div id="lb-canvas" class="lb-canvas">
+        <div id="lb-spinner" class="lb-spinner hidden" aria-hidden="true"></div>
+        <img id="lb-img" src="" alt="" draggable="false" />
+      </div>
+      <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="下一張" title="下一張 (→)">&#10095;</button>
+    </div>
+
+    <div class="lb-bottombar">
+      <p id="lb-caption" class="lb-caption"></p>
+      <p class="lb-tip">雙擊照片或滾動滾輪可縮放 · 放大後可拖曳平移 · 方向鍵切換照片</p>
+    </div>
+  </div>
+
+  <!-- Back to top floating button -->
+  <button id="back-to-top" class="back-to-top hidden" type="button" aria-label="回到頂部" title="回到頂部">&#8593;</button>
+
+  <script src="data/yearbook-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
